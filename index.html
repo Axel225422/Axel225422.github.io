@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Isabel</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #ffc2d1, #ffb3c6, #ff8fab);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .contenido {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            padding: 35px 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+            animation: aparecer 0.8s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .corazon-top {
+            font-size: 42px;
+            display: inline-block;
+            animation: latido 1.3s ease-in-out infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        h1 {
+            font-size: clamp(26px, 7vw, 42px);
+            line-height: 1.2;
+            margin: 12px 0;
+            color: #2b2b2b;
+        }
+
+        .nombre {
+            font-size: clamp(22px, 6vw, 32px);
+            color: #e91e63;
+            margin: 18px 0 10px;
+        }
+
+        p {
+            font-size: clamp(16px, 4vw, 20px);
+            line-height: 1.6;
+            margin: 18px 0;
+            color: #555;
+        }
+
+        img {
+            display: block;
+            width: 210px;
+            max-width: 85%;
+            height: 210px;
+            object-fit: cover;
+            margin: 25px auto;
+            border-radius: 50%;
+            border: 5px solid #ffc2d1;
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.25);
+        }
+
+        .mensaje {
+            font-size: clamp(18px, 4.5vw, 23px);
+            font-weight: bold;
+            color: #333;
+        }
+
+        .botones {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: linear-gradient(135deg, #e91e63, #ff5c8a);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            max-width: 280px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(233, 30, 99, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .boton:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.45);
+        }
+
+        .boton-secundario {
+            background: transparent;
+            color: #888;
+            box-shadow: none;
+            border: 2px solid #ddd;
+            font-size: 16px;
+            padding: 12px 25px;
+        }
+
+        .boton-secundario:hover {
+            color: #555;
+            border-color: #bbb;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contenido">
+        <span class="corazon-top">❤️</span>
+
+        <h1>Hola, corazón de melón</h1>
+
+        <h1 class="nombre">
+            Para mi persona favorita<br>
+            Loida Isabel Dávila Rodarte
+        </h1>
+
+        <p>
+            Esta página es para demostrarte lo mucho que me importas
+            y lo feliz que me haces. Espero que te guste.
+        </p>
+
+        <img src="isabel.jpg" alt="Imagen de Isabel">
+
+        <p class="mensaje">
+            Presiona el botón para ver la sorpresa que tengo preparada
+        </p>
+
+        <div class="botones">
+            <a class="boton" href="Prueba2en.html">
+                💝 Sorpresa
+            </a>
+            <a class="boton boton-secundario" href="#" onclick="window.close()">
+                Cerrar página
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>

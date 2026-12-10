@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorpresa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #ffc2d1, #ffb3c6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 25px;
+            padding: 30px 22px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            font-size: clamp(1.4rem, 6vw, 2rem);
+            line-height: 1.3;
+            color: #333;
+        }
+
+        .subtitulo {
+            margin-top: 10px;
+            color: #777;
+            font-size: 15px;
+        }
+
+        .lista {
+            list-style: none;
+            margin: 28px 0 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+        }
+
+        .lista li {
+            display: none;
+            align-items: center;
+            gap: 14px;
+            background: #fff0f3;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .lista li.visible {
+            display: flex;
+            animation: subir 0.6s ease;
+        }
+
+        @keyframes subir {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .numero {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            background: #e91e63;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #e91e63;
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 280px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background-color: #c2185b;
+        }
+
+        .boton-regresar {
+            display: none;
+            background-color: #888;
+            max-width: 250px;
+        }
+
+        .boton-regresar.visible {
+            display: inline-block;
+        }
+
+        #mensajeFinal {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #e91e63;
+        }
+
+        #mensajeFinal.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Tengo una sorpresa para ti ❤️</h1>
+        <p class="subtitulo">Toca el botón para descubrir todas las cosas que me gustan de ti</p>
+
+        <button class="boton" id="btnRevelar" type="button">🎁 Revelar sorpresa</button>
+
+        <ol class="lista">
+            <li><span class="numero">1</span> Tu sonrisa</li>
+            <li><span class="numero">2</span> Tu forma de expresarte y de hablar</li>
+            <li><span class="numero">3</span> Tu forma de ser</li>
+        </ol>
+
+        <p id="mensajeFinal">Y hay muchas más... ❤️</p>
+
+        <a class="boton boton-regresar" id="btnRegresar" href="index.html">Regresar</a>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let contador = 0;
+            const items = document.querySelectorAll('.lista li');
+            const boton = document.getElementById('btnRevelar');
+            const mensajeFinal = document.getElementById('mensajeFinal');
+            const regresar = document.getElementById('btnRegresar');
+
+            boton.addEventListener('click', function() {
+                if (contador < items.length) {
+                    items[contador].classList.add('visible');
+                    contador++;
+
+                    if (contador === 1) {
+                        boton.textContent = '💖 Otra más...';
+                    } else if (contador === 2) {
+                        boton.textContent = '💖 Una última...';
+                    }
+
+                    if (contador === items.length) {
+                        boton.style.display = 'none';
+                        mensajeFinal.classList.add('visible');
+                        regresar.classList.add('visible');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
