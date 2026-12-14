@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorpresa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #ffc2d1, #ffb3c6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 25px;
+            padding: 30px 22px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            font-size: clamp(1.4rem, 6vw, 2rem);
+            line-height: 1.3;
+            color: #333;
+        }
+
+        .subtitulo {
+            margin-top: 10px;
+            color: #777;
+            font-size: 15px;
+        }
+
+        .lista {
+            list-style: none;
+            margin: 28px 0 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+        }
+
+        .lista li {
+            display: none;
+            align-items: center;
+            gap: 14px;
+            background: #fff0f3;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .lista li.visible {
+            display: flex;
+            animation: subir 0.6s ease;
+        }
+
+        @keyframes subir {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .numero {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            background: #e91e63;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #e91e63;
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 280px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background-color: #c2185b;
+        }
+
+        .boton-regresar {
+            display: none;
+            background-color: #888;
+            max-width: 250px;
+        }
+
+        .boton-regresar.visible {
+            display: inline-block;
+        }
+
+        #mensajeFinal {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #e91e63;
+        }
+
+        #mensajeFinal.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Tengo una sorpresa para ti ❤️</h1>
+        <h2><p class="subtitulo">para biabol isabel,razones por las cuales me gustaste demasiado</p></h2> 
+
+        <button class="boton" id="btnRevelar" type="button">la primera es porque me hace feliz verte feliz💖</button>
+
+        <ol class="lista">
+            <li><span class="numero">1</span> me gusta tu sonrisa</li>
+            <li><span class="numero">2</span> me gusta tu forma de expresarte y de hablar</li>
+            <li><span class="numero">3</span> me gusta tu forma de ser</li>
+            <li><span class="numero">4</span> me encanta tu voz</li>
+            <li><span class="numero">5</span> me gusta mucho tu cara</li>
+            <li><span class="numero">6</span> me gusta como cantas</li>
+            <li><span class="numero">7</span> me gusta que sepas como tocar guitarra</li>
+            <li><span class="numero">8</span> me gusta que sepas tocar piano</li>
+            <li><span class="numero">9</span> me gusta tu forma de vestirte</li>
+            <li><span class="numero">10</span> me gusta tu humor es muy graciosa</li>
+            <li><span class="numero">11</span> me gusta que tengamos los artistas en comun</li>
+            <li><span class="numero">12</span> me gusta que siempre hables conmigo aunque me hayas ghosteado</li> 
+        </ol>
+
+        <p id="mensajeFinal">Definitivamente hay muchas mas cosas por las cuales me gustas pero estas son las que para mi son las más importantes❤️</p>
+
+        <a class="boton boton-regresar" id="btnRegresar" href="index.html">Regresar</a>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let contador = 0;
+            const items = document.querySelectorAll('.lista li');
+            const boton = document.getElementById('btnRevelar');
+            const mensajeFinal = document.getElementById('mensajeFinal');
+            const regresar = document.getElementById('btnRegresar');
+
+            boton.addEventListener('click', function() {
+                if (contador < items.length) {
+                    items[contador].classList.add('visible');
+                    contador++;
+
+                    if (contador === 1) {
+                        boton.textContent = 'la que sigue es por la cual definitivamente me enamore de ti💖';
+                    } else if (contador === 2) {
+                        boton.textContent = 'esta me hace esfozarme mucho para hacerte feliz💖';
+                    }
+                    if (contador === 3) {
+                        boton.textContent = 'tu voz me encanta me gusta mucho escucharte💖';
+                    } else if (contador === 4) {
+                        boton.textContent = 'tu eres muy hermosa te podria mirar todo el dias sin hablar💖';
+                    }
+                     if (contador === 5) {
+                        boton.textContent = 'el primer dia que te escuche cantar me hizo enamorarme mas de ti💖';
+                    } else if (contador === 6) {
+                        boton.textContent = 'me soprendio lo bien que tocas la guitarra💖';
+                    }
+                     if (contador === 7) {
+                        boton.textContent = 'ojala verte tocar el piano💖';
+                    } else if (contador === 8) {
+                        boton.textContent = 'me encanta mucho tu forma de vestir siempre te ves hermosa💖';
+                    }
+                     if (contador === 9) {
+                        boton.textContent = 'jaja siempre me sacas risas por tu humor💖';
+                    } else if (contador === 10) {
+                        boton.textContent = 'te podria dedicar muchas canciones de nsqk,alvaro diaz,humbe,latin mafia para poder demostrarte mi cariño💖';
+                    }
+                     if (contador === 11) {
+                        boton.textContent = 'el hablar contigo es lo que mas me hace feliz💖';
+                    } else if (contador === 12) {
+                        boton.textContent = '💖 Una última...';
+                    }
+
+                    if (contador === items.length) {
+                        boton.style.display = 'none';
+                        mensajeFinal.classList.add('visible');
+                        regresar.classList.add('visible');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
