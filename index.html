@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -35,8 +36,15 @@
         }
 
         @keyframes aparecer {
-            from { opacity: 0; transform: translateY(20px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .corazon-top {
@@ -46,8 +54,13 @@
         }
 
         @keyframes latido {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
         }
 
         h1 {
@@ -132,12 +145,35 @@
             border-color: #bbb;
             transform: scale(1.03);
         }
+
+        /* CONTROL DE VOLUMEN */
+
+        .control-musica {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .control-musica span {
+            font-size: 20px;
+        }
+
+        #volumen {
+            width: 200px;
+            max-width: 60%;
+            accent-color: #e91e63;
+            cursor: pointer;
+        }
     </style>
 </head>
 
 <body>
 
     <main class="contenido">
+
         <span class="corazon-top">❤️</span>
 
         <h1>Hola, corazón de melón</h1>
@@ -155,18 +191,97 @@
         <img src="isabel.jpg" alt="Imagen de Isabel">
 
         <p class="mensaje">
-            Presiona el botón para ver la sorpresa que tengo preparada
+            Presiona el botón para escuchar nuestra canción ❤️
         </p>
 
+        <!-- BOTONES -->
+
         <div class="botones">
+
+            <button class="boton" id="botonMusica" onclick="reproducirMusica()">
+                🎵 Reproducir canción
+            </button>
+
+            <!-- CONTROL DE VOLUMEN -->
+
+            <div class="control-musica">
+
+                <span>🔈</span>
+
+                <input 
+                    type="range"
+                    id="volumen"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.5"
+                    oninput="cambiarVolumen(this.value)"
+                >
+
+                <span>🔊</span>
+
+            </div>
+
+            <!-- BOTÓN PARA IR A LA OTRA PÁGINA -->
+
             <a class="boton" href="Prueba2en.html">
                 sorpresas💝
             </a>
+
+            <!-- BOTÓN CERRAR -->
+
             <a class="boton boton-secundario" href="#" onclick="window.close()">
                 Cerrar página
             </a>
+
         </div>
+
     </main>
+
+    <!-- CANCIÓN -->
+
+    <audio id="musica" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <script>
+
+        // Reproducir / pausar canción
+
+        function reproducirMusica() {
+
+            const musica = document.getElementById("musica");
+            const boton = document.getElementById("botonMusica");
+
+            if (musica.paused) {
+
+                musica.play();
+
+                boton.innerHTML = "⏸️ Pausar canción";
+
+            } else {
+
+                musica.pause();
+
+                boton.innerHTML = "🎵 Reproducir canción";
+
+            }
+        }
+
+
+        // Cambiar volumen
+
+        function cambiarVolumen(valor) {
+
+            const musica = document.getElementById("musica");
+
+            musica.volume = valor;
+
+        }
+
+    </script>
 
 </body>
 </html>
+```
