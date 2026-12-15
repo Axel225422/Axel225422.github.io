@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Primeras impresiones❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(180deg, #050505, #1a050a, #3d0714);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            padding: 15px;
+        }
+
+        .diario {
+            width: 100%;
+            max-width: 540px;
+            margin: auto;
+            background:
+                linear-gradient(90deg, transparent 42px, rgba(255, 46, 77, 0.45) 42px, rgba(255, 46, 77, 0.45) 44px, transparent 44px),
+                repeating-linear-gradient(180deg, #141418 0, #141418 31px, rgba(255, 46, 77, 0.16) 32px);
+            border: 1px solid rgba(255, 46, 77, 0.35);
+            border-radius: 22px;
+            padding: 30px 22px 30px 58px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), 0 0 35px rgba(217, 4, 41, 0.25);
+            animation: aparecer 0.8s ease;
+            position: relative;
+        }
+
+        .diario::before {
+            content: "○\A○\A○\A○\A○\A○";
+            white-space: pre;
+            position: absolute;
+            left: 12px;
+            top: 70px;
+            font-size: 22px;
+            line-height: 2.2;
+            color: #ff2e4d;
+            opacity: 0.8;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .portada {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .portada .emoji {
+            font-size: 42px;
+        }
+
+        h1 {
+            font-size: clamp(27px, 7vw, 36px);
+            line-height: 1.2;
+            color: white;
+            margin: 8px 0;
+        }
+
+        .subtitulo {
+            color: #ff5c73;
+            font-weight: bold;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .entrada {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 46, 77, 0.28);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .fecha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .fecha span:first-child {
+            background: linear-gradient(135deg, #d90429, #ff2e4d);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(217, 4, 41, 0.45);
+        }
+
+        .fecha span:last-child {
+            font-size: 20px;
+        }
+
+        .entrada h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 20px;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .entrada p {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 16.5px;
+            line-height: 1.75;
+            color: #d9d9d9;
+        }
+
+        /* FOTO DE CADA DÍA, NO TAN GRANDE */
+        .foto-dia {
+            margin: 16px auto 4px;
+            width: 100%;
+            max-width: 220px;
+            text-align: center;
+        }
+
+        .marco-foto-dia {
+            position: relative;
+            padding: 6px;
+            background: linear-gradient(145deg, #2a0a12, #17171c);
+            border: 1px solid rgba(255, 46, 77, 0.55);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55), 0 0 22px rgba(217, 4, 41, 0.30);
+        }
+
+        .marco-foto-dia img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #d90429;
+            background: #050505;
+        }
+
+        .corazon-foto-dia {
+            position: absolute;
+            right: -9px;
+            bottom: 10px;
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #d90429, #ff2e4d);
+            border: 3px solid #17171c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            box-shadow: 0 7px 18px rgba(217, 4, 41, 0.50);
+        }
+
+        .pie-foto-dia {
+            margin-top: 10px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 14.5px;
+            line-height: 1.5;
+            color: #ffb3c1;
+        }
+
+        .cierre {
+            text-align: center;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: #ff8fa3;
+            margin: 25px 0 5px;
+        }
+
+        .botones {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .boton {
+            display: inline-block;
+            width: 100%;
+            max-width: 240px;
+            background: linear-gradient(135deg, #d90429, #ff2e4d);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 7px 20px rgba(217, 4, 41, 0.45);
+        }
+
+        .boton:active {
+            transform: scale(0.97);
+        }
+
+        .boton-regresar {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e5e5e5;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            box-shadow: none;
+            max-width: 220px;
+            font-size: 15px;
+            padding: 10px 22px;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .diario { padding: 25px 16px 25px 50px; border-radius: 20px; }
+            .foto-dia { max-width: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="diario">
+        <div class="portada">
+            <div class="emoji">🖤</div>
+            <h1>Los mejores dias con biabol isabel</h1>
+            <p class="subtitulo">Estos dias para mi fueron hermosos❤️<br>Loida Isabel Dávila Rodarte</p>
+        </div>
+
+        <!-- NOTA 1 -->
+        <article class="entrada">
+            <div class="fecha">
+                <span>El 20 de octubre del 2026</span>
+                <span>❤️</span>
+            </div>
+            <h2>Primera impresión</h2>
+            <p>
+                El 20 de octubre del 2026 solo estaba viendo facebook cuando vi el perfil de una muchacha llamada isa cuando vi su perfil lei que teniamos los mismos cantantes en comun y le mande mensaje el 20 de octubre del 2026 a las 9:55pm y ella me contesto a las 10:27pm de ese mismo dia y fuimos hablando poco a poco,mi impresion al hablar ese dia con ella me sorpendio que fe muy hamable y linda, me entro la curiosidad de conocerla un poco mas,seguimos hablando hasta el 22 de octubre ya que le regunte si queria hablar por otro lado ella si quizo y empezamos hablar por whatsapp.
+            </p>
+            <figure class="foto-dia">
+                <div class="marco-foto-dia">
+                    <img src="isabel1.jpg" alt="Foto de Isabel" onerror="this.closest('.foto-dia').style.display='none'">
+                    <span class="corazon-foto-dia">❤️</span>
+                </div>
+                <figcaption class="pie-foto-dia">En esta foto sales diferente a las demas pero hermosa</figcaption>
+            </figure>
+        </article>
+
+        <!-- NOTA 2 -->
+        <article class="entrada">
+            <div class="fecha">
+                <span>22 de octubre de 2026</span>
+                <span>🖤</span>
+            </div>
+            <h2>Segunda impresión</h2>
+            <p>
+                El 22 de octubre del 2026 ya estabamos hablando por whatsapp le mande un "hola?" para saber si era ella o me habia engañado jajaja pero si era ella y me puse feliz,la verdad cuando empeze a hablar con ella yo tenia intencion de conocerla bien y si podria llegar a tener una relacion seria con ella ya que con lo poco conociendonos me fui dando cuenta que es una buena persona y linda de corazon,el 25 de octubre cumplio años y obviamente la felicite y me alegro mucho el poder llegar a felicitarla en su dia aunque no le pude regalar nada, despues fuimos hablando de poco a poco con el tiempo nos fuimos conociendo mas hasta el dia 30 de octubre del 2026 que ella pidio hablar por instagram solo porque quiso cambia el diseño del chat jajaja, asi que le pase mi usiario y ese dia hablamos por instagram aunque tambien por whatsap ya que mis datos son una porqueria,Mi segunda impersion fue de que es una persona muy linda con un buen humor y me dia risa y que era una persona que podria cambiar mi vida y empece a intentar ligarla aunque no sepa ligar y me fui clavando con ella con el tiempo por su forma de ser.
+            </p>
+            <figure class="foto-dia">
+                <div class="marco-foto-dia">
+                    <img src="isabel2.jpg" alt="Foto de Isabel" onerror="this.closest('.foto-dia').style.display='none'">
+                    <span class="corazon-foto-dia">🖤</span>
+                </div>
+                <figcaption class="pie-foto-dia">Posdata: Ella dice que me ghosteon y yo no supe cuando porque le mande mensaje asi sin mas jajajaaja</figcaption>
+            </figure>
+        </article>
+
+        <!-- NOTA 3 -->
+        <article class="entrada">
+            <div class="fecha">
+                <span>El 30 de octubre del 2026</span>
+                <span>🥀</span>
+            </div>
+            <h2>Tercera impresion y la mejor desicion que pude haber tomado</h2>
+            <p>
+            El 30 de octubre del 2026 ya hablabamos por instagram y me puse a ver su perfil sus fotos y viendo sus fotos en verdad me fue gustando de poco a poco y tambien con las historias que subia y asi,ya llevamos 3 meses hablando nos fuimos conociendo mas preguntando cosas y asi, le pregunte cual era su nombre y me digo Loida Isabel Dávila Rodarte y cuando lo lei me sorprendio nunca habia conocido el nombre de loida la verdad se me hizo raro pero me gusta el nombre,le gusta el rojo y el negro, tiene 2 hermanas y sus padres,tiene un gato un perrito,un dia me mando un audio y se me puso la piel de gallina al escuchar su voz me puse raro como feliz por algo asi y ese dia me gusto mucho su voz y cada que me enviaba un audio lo escuchaba con audiofonos para escucharlo mejor, con el tiempo me fui enamorando mas de ella hasta el pundo de que si la veo en persona no cambiaria el sentimiento por ella es mas me volveria mas loco por ella,he estado ancioso por poder verla ya que ella me pregunto lo siguiente: "tienes la esperanza de que me vea como en las fotos" y yo le conteste que "tengo la esperanza de verte" jajajaja pero cuando la vea en persona solo estare en silencio viendo lo hermosa que es espero que se pueda a llegar a  dara algo serio con ella yo daria todo por ella aunque no me de lo mismo ya que esa es mi forma de amar mi forma de demostra que en serio estoy  dispuesto a darlo todo.
+            </p>
+            <figure class="foto-dia">
+                <div class="marco-foto-dia">
+                    <img src="isabel3.jpg" alt="Foto de Isabel" onerror="this.closest('.foto-dia').style.display='none'">
+                    <span class="corazon-foto-dia">🥀</span>
+                </div>
+                <figcaption class="pie-foto-dia">La mejor decision que pude haber tomado era nunca dejarte de hablar y esperarte todo el tiempo que necesecites.</figcaption>
+            </figure>
+        </article>
+
+        <!-- NOTA 4 -->
+        <article class="entrada">
+            <div class="fecha">
+                <span>El 11 de diciembre del 2026</span>
+                <span>💖</span>
+            </div>
+            <h2>El mejor dia que pude tener con ella por el momento</h2>
+            <p>
+                El 10 de diciember yo estaba jugando con un amigo cuando derrepente alguien me estaba marcando y era isabel y se me hizo raro yo pense que me habia llamado por accidente pero le conteste y ella me dijo que si jugabamos roblox jaja y yo le dije que si, nos pusimos a jugar un rato el primer juego fue uno de my litter ponny JAJAJA, solo jugamos un rato mientras que llegaban su familia,jugamos a lo mucho 1 hora el 10 de diciembre siempre lo recordare por lo poco que estvimos en llamada me hizo feliz ya que huubo unos minutos en qe ella empezo a tocar la guitarra y estuve escuchando como tocaba la guitarra y canto una cancion no recuerdo el nombre pero despues ella empezo a tocar la de coplaso y en ese momento fue el mejor del dia toco muy bien que me sorprendio pero lo que mas me encanto fue como canto me idiotiso su canto y me enamorare mas de ella su voz me fascino se que no es algo impresionante pero para mi fue el mejor dia que tuve con ella y espero que no sea el ultimo,el viernes 11 de diciembre volvimos a jugar toda la mañana antes de irme al trabajo, jugamos varios juegos jaja y ella no sabe perder es muy competitiva, despues jugo un rato con su hermana y depues se puso a lavar los trastes mientras que ella hacia eso nos contamos nuestro pasado, nuestros traumas y estuvimos hablando hasta las 1 y algo,  ese mismo dia ella tenia una posada en la iglesia y estuvo ocupada todo el dia yo pense que me habia ghosteado como siempre JAJAJA, en el trabajo me sentia vacio como si me faltara algo y eso algo era ella cada que voy al trabajo siempre pienso en ella me da tristesa el solo pensar que llegara un dia en el que ella ya no estara en mi vida no hablo de la muerte si no que nos dejemos de hablar asi sin mas ese es el miedo que tengo ahorita el que ya no este mas en mi vida.
+            </p>
+            <figure class="foto-dia">
+                <div class="marco-foto-dia">
+                    <img src="isabel4.jpg" alt="Foto de Isabel" onerror="this.closest('.foto-dia').style.display='none'">
+                    <span class="corazon-foto-dia">💖</span>
+                </div>
+                <figcaption class="pie-foto-dia">Me enamora su voz y tengo miedo de perderla.</figcaption>
+            </figure>
+        </article>
+
+        <!-- NOTA 5 -->
+        <article class="entrada">
+            <div class="fecha">
+                <span>Mis pensamientos hacia Isabel</span>
+                <span>🌙</span>
+            </div>
+            <h2>La vida que tengo con ella</h2>
+            <p>
+                Yo se que puedo llegar a cagarla me da miedo el hacer cosas que no le puedan llegar a parecen bien o decir cosas que no, tengo el miedo de arruinarlo y no poder llegarla hacerla feliz, me enamore rapidamente soy muy cariñoso,empalagoso,intenso y se que no soy guapo y a lo mejor puede haber mas personas mejores que yo pero yo dare todo lo posible para hacerla feliz se que le he llegado a mentir y me arrepiento siempre le digo la verdad y en vedad me gusta me enamore de ella fuertemente y sin llegar a conocerla en persona a lo mejor eso es malo o no, no lo se pero yo no decidi el enamorarme rapido si no el corazon la vio y se enamoro y yo lo fui aseptando y cuando veas esto diras que algunas cosa no cuadran y se que omiti cosas mas importantes pero lo que ves es lo que mas me importa y lo que me llevare siempre en mi corazon y en mi memoria espero se pueda llegar a dar algo serio contigo a mi no me importa que vivas lejos yo iria hasta donde estes tu solo para estar contigo no me lo pensaria dos veces tu ya estas en mi corazon tu ya eres lo importante que tengo se que si se da algo serio no te faltaria nada solo te faltara el tenerme donde estes tu.
+            </p>
+            <figure class="foto-dia">
+                <div class="marco-foto-dia">
+                    <img src="isabel5.jpg" alt="Foto de Isabel" onerror="this.closest('.foto-dia').style.display='none'">
+                    <span class="corazon-foto-dia">🌙</span>
+                </div>
+                <figcaption class="pie-foto-dia">Eres lo mejor que me llego en estas fechas y no quiero perderte</figcaption>
+            </figure>
+        </article>
+
+        <!-- NOTA 6 -->
+        <article class="entrada">
+            <div class="fecha">
+                <span>CAMBIA ESTO: 00 de mes de 2026</span>
+                <span>❤️‍🔥</span>
+            </div>
+            <h2>Mi día favorito contigo</h2>
+            <p>
+                CAMBIA ESTO: Si tuviera que elegir un día favorito contigo sería este porque...
+                Aquí escribe por qué ese día es tan importante para ti.
+            </p>
+            <figure class="foto-dia">
+                <div class="marco-foto-dia">
+                    <img src="isabel6.web" alt="Foto de Isabel" onerror="this.closest('.foto-dia').style.display='none'">
+                    <span class="corazon-foto-dia">❤️</span>
+                </div>
+                <figcaption class="pie-foto-dia">CAMBIA ESTO: escribe algo bonito de esta foto</figcaption>
+            </figure>
+        </article>
+
+        <p class="cierre">
+            Y este diario sigue escribiéndose cada día contigo, corazón de melón ❤️
+        </p>
+
+        <div class="botones">
+            <!-- Si haces una página 4, quita el comentario de este botón -->
+            <!-- <a class="boton" href="pagina4.html" target="contenido">Siguiente 💝</a> -->
+             <a class="boton boton" href="prueba4.html" target="contenido">Canciones para ti</a>
+            <a class="boton boton-regresar" href="inicio.html" target="contenido">Regresar</a>
+        </div>
+    </main>
+
+</body>
+</html>

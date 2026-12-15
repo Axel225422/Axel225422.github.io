@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Para Isabel ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100vh;
+            height: 100dvh;
+
+            background: linear-gradient(
+                180deg,
+                #050505,
+                #1a050a,
+                #3d0714
+            );
+
+            font-family: 'Segoe UI', Arial, sans-serif;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px;
+            padding-bottom: calc(12px + env(safe-area-inset-bottom));
+            overflow: hidden;
+        }
+
+
+        /* -------------------------
+           PÁGINAS
+        ------------------------- */
+
+        .pagina {
+
+            width: 100%;
+
+            max-width: 600px;
+
+            flex: 1;
+            min-height: 0;
+
+            border: 1px solid rgba(255, 46, 77, 0.35);
+
+            border-radius: 25px;
+
+            background: #050505;
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.65),
+                0 0 35px rgba(217, 4, 41, 0.22);
+        }
+
+
+        /* -------------------------
+           CONTROLES DE MÚSICA ABAJO
+        ------------------------- */
+
+        .musica-control {
+            width: 100%;
+            max-width: 600px;
+            flex-shrink: 0;
+
+            background: #17171c;
+
+            padding: 12px 15px;
+
+            border-radius: 20px;
+            border: 1px solid rgba(255, 46, 77, 0.35);
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.55),
+                0 0 25px rgba(217, 4, 41, 0.20);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+
+        .boton-musica {
+            width: 100%;
+            max-width: 240px;
+
+            background: linear-gradient(
+                135deg,
+                #d90429,
+                #ff2e4d
+            );
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 20px;
+
+            border-radius: 50px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow: 0 7px 20px rgba(217, 4, 41, 0.45);
+
+            transition: transform 0.15s ease;
+        }
+
+        .boton-musica:active {
+            transform: scale(0.97);
+        }
+
+
+        .control-volumen {
+            width: 100%;
+            max-width: 280px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 10px;
+
+            background: rgba(217, 4, 41, 0.12);
+            border: 1px solid rgba(255, 46, 77, 0.22);
+            padding: 7px 12px;
+            border-radius: 50px;
+        }
+
+        .control-volumen span {
+            font-size: 15px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+
+        #volumen {
+            flex: 1;
+            width: 100%;
+            height: 6px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #d90429, #ff8fa3);
+            outline: none;
+
+            cursor: pointer;
+
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        #volumen::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #d90429;
+            box-shadow: 0 3px 8px rgba(217, 4, 41, 0.45);
+            cursor: pointer;
+        }
+
+        #volumen::-moz-range-thumb {
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #d90429;
+            cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                padding-bottom: calc(10px + env(safe-area-inset-bottom));
+                gap: 10px;
+            }
+
+            .pagina {
+                border-radius: 20px;
+            }
+
+            .musica-control {
+                padding: 11px 12px;
+                border-radius: 18px;
+            }
+
+            .boton-musica {
+                max-width: 230px;
+                padding: 11px 18px;
+                font-size: 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         AQUÍ APARECEN LAS PÁGINAS
+    ========================== -->
+
+    <iframe
+        class="pagina"
+        name="contenido"
+        src="inicio.html">
+    </iframe>
+
+
+
+    <!-- =========================
+         MÚSICA ABAJO
+    ========================== -->
+
+    <div class="musica-control">
+
+        <button
+            class="boton-musica"
+            id="botonMusica"
+            onclick="reproducirMusica()"
+        >
+            🎵 Reproducir canción
+        </button>
+
+
+        <div class="control-volumen">
+
+            <span>🔈</span>
+
+            <input
+                type="range"
+                id="volumen"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.5"
+                oninput="cambiarVolumen(this.value)"
+            >
+
+            <span>🔊</span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         CANCIÓN
+    ========================== -->
+
+    <audio id="musica" loop>
+
+        <source
+            src="./Yoko.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <script>
+
+
+        // -------------------------
+        // REPRODUCIR / PAUSAR
+        // -------------------------
+
+        function reproducirMusica() {
+
+            const musica =
+                document.getElementById("musica");
+
+            const boton =
+                document.getElementById("botonMusica");
+
+
+            if (musica.paused) {
+
+                musica.play()
+                    .then(() => {
+
+                        boton.innerHTML =
+                            "⏸️ Pausar canción";
+
+                    })
+                    .catch(error => {
+
+                        console.log(error);
+
+                        alert(
+                            "No se pudo reproducir la canción."
+                        );
+
+                    });
+
+            } else {
+
+                musica.pause();
+
+                boton.innerHTML =
+                    "🎵 Reproducir canción";
+
+            }
+
+        }
+
+
+
+        // -------------------------
+        // VOLUMEN
+        // -------------------------
+
+        function cambiarVolumen(valor) {
+
+            const musica =
+                document.getElementById("musica");
+
+            musica.volume = valor;
+
+        }
+
+
+        // Volumen inicial
+
+        document.getElementById("musica").volume = 0.5;
+
+
+    </script>
+
+
+</body>
+
+</html>

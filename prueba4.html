@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Canciones para Isabel ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(180deg, #050505, #1a050a, #3d0714);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            padding: 15px;
+            color: #f5f1f1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            margin: auto;
+            background: #17171c;
+            border: 1px solid rgba(255, 46, 77, 0.35);
+            border-radius: 25px;
+            padding: 30px 22px 22px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), 0 0 35px rgba(217, 4, 41, 0.22);
+            animation: aparecer 0.8s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .portada {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .portada .emoji {
+            font-size: 44px;
+        }
+
+        h1 {
+            font-size: clamp(27px, 7vw, 36px);
+            line-height: 1.2;
+            margin: 8px 0;
+        }
+
+        .subtitulo {
+            color: #ff8fa3;
+            font-weight: bold;
+            font-size: 15.5px;
+            line-height: 1.55;
+        }
+
+        .lista-canciones {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cancion {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 46, 77, 0.28);
+            border-radius: 20px;
+            padding: 18px 16px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.40);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .cancion.sonando {
+            border-color: #ff2e4d;
+            box-shadow: 0 0 0 1px rgba(255, 46, 77, 0.45), 0 12px 28px rgba(217, 4, 41, 0.35);
+        }
+
+        /* DISCO QUE GIRA CUANDO SUENA */
+        .disco {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle, #ff2e4d 0 16%, #17171c 17% 22%, transparent 23%),
+                repeating-radial-gradient(circle, #0a0a0d 0 3px, #232329 3px 5px);
+            border: 2px solid rgba(255, 46, 77, 0.55);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.60), 0 0 20px rgba(217, 4, 41, 0.30);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .cancion.sonando .disco {
+            animation: girar 3.5s linear infinite;
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cancion h2 {
+            font-size: 19px;
+            line-height: 1.35;
+        }
+
+        .detalle {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .cancion.revelada .detalle {
+            display: block;
+            animation: revelar 0.6s ease;
+        }
+
+        @keyframes revelar {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .titulo-real {
+            color: #ff8fa3;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .dedicatoria {
+            margin-top: 7px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 15.5px;
+            line-height: 1.6;
+            color: #e8e2e2;
+        }
+
+        .boton-escuchar {
+            margin-top: 15px;
+            width: 100%;
+            max-width: 250px;
+            background: linear-gradient(135deg, #d90429, #ff2e4d);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 7px 20px rgba(217, 4, 41, 0.45);
+        }
+
+        .boton-escuchar:active {
+            transform: scale(0.97);
+        }
+
+        .progreso-zona {
+            display: none;
+            margin-top: 14px;
+        }
+
+        .cancion.revelada .progreso-zona {
+            display: block;
+        }
+
+        .progreso {
+            width: 100%;
+            max-width: 320px;
+            accent-color: #d90429;
+            cursor: pointer;
+        }
+
+        .tiempos {
+            margin-top: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #b8b8be;
+        }
+
+        .aviso {
+            display: none;
+            margin-top: 10px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #ffb3c1;
+        }
+
+        .cierre {
+            text-align: center;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 17px;
+            line-height: 1.6;
+            color: #ff8fa3;
+            margin: 26px 0 5px;
+        }
+
+        .botones {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .boton {
+            display: inline-block;
+            width: 100%;
+            max-width: 240px;
+            background: linear-gradient(135deg, #d90429, #ff2e4d);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 7px 20px rgba(217, 4, 41, 0.45);
+        }
+
+        .boton:active {
+            transform: scale(0.97);
+        }
+
+        .boton-regresar {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e5e5e5;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            box-shadow: none;
+            max-width: 220px;
+            font-size: 15px;
+            padding: 10px 22px;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .container { padding: 26px 16px 20px; border-radius: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <div class="portada">
+            <div class="emoji">🎧</div>
+            <h1>Canciones para ti, corazón de melón</h1>
+            <p class="subtitulo">
+                Cada una de estas canciones me hace pensar en ti 🖤<br>
+                Toca una sorpresa y escúchala ❤️
+            </p>
+        </div>
+
+        <div class="lista-canciones">
+
+            <!-- CANCIÓN 1: sube el archivo como cancion1.mp3 -->
+            <article class="cancion">
+                <div class="disco">❤️</div>
+                <h2>🎁 Sorpresa 1</h2>
+                <div class="detalle">
+                    <p class="titulo-real">CAMBIA ESTO: Nombre de la canción - Artista</p>
+                    <p class="dedicatoria">CAMBIA ESTO: Te dedico esta canción porque...</p>
+                </div>
+                <button class="boton-escuchar" type="button">▶️ Escuchar sorpresa</button>
+                <div class="progreso-zona">
+                    <input class="progreso" type="range" min="0" max="100" value="0">
+                    <p class="tiempos"><span class="actual">0:00</span> / <span class="total">0:00</span></p>
+                </div>
+                <p class="aviso"></p>
+                <audio preload="metadata" src="cancion1.mp3"></audio>
+            </article>
+
+            <!-- CANCIÓN 2: sube el archivo como cancion2.mp3 -->
+            <article class="cancion">
+                <div class="disco">🖤</div>
+                <h2>🎁 Sorpresa 2</h2>
+                <div class="detalle">
+                    <p class="titulo-real">CAMBIA ESTO: Nombre de la canción - Artista</p>
+                    <p class="dedicatoria">CAMBIA ESTO: Esta me recuerda a ti porque...</p>
+                </div>
+                <button class="boton-escuchar" type="button">▶️ Escuchar sorpresa</button>
+                <div class="progreso-zona">
+                    <input class="progreso" type="range" min="0" max="100" value="0">
+                    <p class="tiempos"><span class="actual">0:00</span> / <span class="total">0:00</span></p>
+                </div>
+                <p class="aviso"></p>
+                <audio preload="metadata" src="cancion2.mp3"></audio>
+            </article>
+
+            <!-- CANCIÓN 3: sube el archivo como cancion3.mp3 -->
+            <article class="cancion">
+                <div class="disco">🥀</div>
+                <h2>🎁 Sorpresa 3</h2>
+                <div class="detalle">
+                    <p class="titulo-real">CAMBIA ESTO: Nombre de la canción - Artista</p>
+                    <p class="dedicatoria">CAMBIA ESTO: Cuando la escucho pienso en...</p>
+                </div>
+                <button class="boton-escuchar" type="button">▶️ Escuchar sorpresa</button>
+                <div class="progreso-zona">
+                    <input class="progreso" type="range" min="0" max="100" value="0">
+                    <p class="tiempos"><span class="actual">0:00</span> / <span class="total">0:00</span></p>
+                </div>
+                <p class="aviso"></p>
+                <audio preload="metadata" src="cancion3.mp3"></audio>
+            </article>
+
+            <!-- CANCIÓN 4: sube el archivo como cancion4.mp3 -->
+            <article class="cancion">
+                <div class="disco">💖</div>
+                <h2>🎁 Sorpresa 4</h2>
+                <div class="detalle">
+                    <p class="titulo-real">CAMBIA ESTO: Nombre de la canción - Artista</p>
+                    <p class="dedicatoria">CAMBIA ESTO: Esta canción es para ti porque...</p>
+                </div>
+                <button class="boton-escuchar" type="button">▶️ Escuchar sorpresa</button>
+                <div class="progreso-zona">
+                    <input class="progreso" type="range" min="0" max="100" value="0">
+                    <p class="tiempos"><span class="actual">0:00</span> / <span class="total">0:00</span></p>
+                </div>
+                <p class="aviso"></p>
+                <audio preload="metadata" src="cancion4.mp3"></audio>
+            </article>
+
+            <!-- CANCIÓN 5: sube el archivo como cancion5.mp3 -->
+            <article class="cancion">
+                <div class="disco">🌙</div>
+                <h2>🎁 Sorpresa 5</h2>
+                <div class="detalle">
+                    <p class="titulo-real">CAMBIA ESTO: Nombre de la canción - Artista</p>
+                    <p class="dedicatoria">CAMBIA ESTO: Me hace pensar en ti cuando...</p>
+                </div>
+                <button class="boton-escuchar" type="button">▶️ Escuchar sorpresa</button>
+                <div class="progreso-zona">
+                    <input class="progreso" type="range" min="0" max="100" value="0">
+                    <p class="tiempos"><span class="actual">0:00</span> / <span class="total">0:00</span></p>
+                </div>
+                <p class="aviso"></p>
+                <audio preload="metadata" src="cancion5.mp3"></audio>
+            </article>
+
+            <!-- CANCIÓN 6: sube el archivo como cancion6.mp3 -->
+            <article class="cancion">
+                <div class="disco">❤️‍🔥</div>
+                <h2>🎁 Sorpresa 6</h2>
+                <div class="detalle">
+                    <p class="titulo-real">CAMBIA ESTO: Nombre de la canción - Artista</p>
+                    <p class="dedicatoria">CAMBIA ESTO: Y esta es la que más me recuerda a ti porque...</p>
+                </div>
+                <button class="boton-escuchar" type="button">▶️ Escuchar sorpresa</button>
+                <div class="progreso-zona">
+                    <input class="progreso" type="range" min="0" max="100" value="0">
+                    <p class="tiempos"><span class="actual">0:00</span> / <span class="total">0:00</span></p>
+                </div>
+                <p class="aviso"></p>
+                <audio preload="metadata" src="cancion6.mp3"></audio>
+            </article>
+
+        </div>
+
+        <p class="cierre">
+            Y cada vez que suene una de estas, voy a estar pensando en ti, Isabel ❤️
+        </p>
+
+        <div class="botones">
+            <a class="boton boton-regresar enlace-salida" href="inicio.html" target="contenido">Volver al inicio</a>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const tarjetas = document.querySelectorAll(".cancion");
+            let principalEstabaSonando = false;
+
+            // Busca la canción principal que vive en index.html
+            function musicaPrincipal() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        return window.parent.document.getElementById("musica");
+                    }
+                } catch (error) {
+                    return null;
+                }
+                return null;
+            }
+
+            function botonPrincipal() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        return window.parent.document.getElementById("botonMusica");
+                    }
+                } catch (error) {
+                    return null;
+                }
+                return null;
+            }
+
+            // Pausa la principal para que no se mezclen dos canciones
+            function pausarPrincipal() {
+                const principal = musicaPrincipal();
+                const boton = botonPrincipal();
+
+                if (principal && !principal.paused) {
+                    principalEstabaSonando = true;
+                    principal.pause();
+                    if (boton) boton.innerHTML = "🎵 Reproducir canción";
+                }
+            }
+
+            // Si la principal estaba sonando, vuelve a sonar al pausar la sorpresa
+            function reanudarPrincipal() {
+                const principal = musicaPrincipal();
+                const boton = botonPrincipal();
+
+                if (principal && principalEstabaSonando && principal.paused) {
+                    principal.play().then(function () {
+                        if (boton) boton.innerHTML = "⏸️ Pausar canción";
+                    }).catch(function () {});
+                }
+                principalEstabaSonando = false;
+            }
+
+            function formatoTiempo(segundos) {
+                if (!isFinite(segundos)) return "0:00";
+                const minutos = Math.floor(segundos / 60);
+                const resto = Math.floor(segundos % 60);
+                return minutos + ":" + String(resto).padStart(2, "0");
+            }
+
+            tarjetas.forEach(function (tarjeta) {
+                const audio = tarjeta.querySelector("audio");
+                const boton = tarjeta.querySelector(".boton-escuchar");
+                const progreso = tarjeta.querySelector(".progreso");
+                const actual = tarjeta.querySelector(".actual");
+                const total = tarjeta.querySelector(".total");
+                const aviso = tarjeta.querySelector(".aviso");
+
+                boton.addEventListener("click", function () {
+                    // Revela el nombre y la dedicatoria
+                    tarjeta.classList.add("revelada");
+
+                    if (audio.paused) {
+                        // Pausa cualquier otra canción sorpresa
+                        tarjetas.forEach(function (otra) {
+                            if (otra !== tarjeta) {
+                                const otroAudio = otra.querySelector("audio");
+                                const otroBoton = otra.querySelector(".boton-escuchar");
+                                otroAudio.pause();
+                                otra.classList.remove("sonando");
+                                if (otra.classList.contains("revelada")) {
+                                    otroBoton.innerHTML = "▶️ Seguir escuchando";
+                                }
+                            }
+                        });
+
+                        pausarPrincipal();
+
+                        audio.play().then(function () {
+                            tarjeta.classList.add("sonando");
+                            boton.innerHTML = "⏸️ Pausar canción";
+                            aviso.style.display = "none";
+                        }).catch(function () {
+                            aviso.textContent = "No se pudo reproducir. Revisa que el archivo " +
+                                audio.getAttribute("src") + " esté subido en GitHub con ese nombre exacto.";
+                            aviso.style.display = "block";
+                        });
+                    } else {
+                        audio.pause();
+                        tarjeta.classList.remove("sonando");
+                        boton.innerHTML = "▶️ Seguir escuchando";
+                        reanudarPrincipal();
+                    }
+                });
+
+                audio.addEventListener("loadedmetadata", function () {
+                    total.textContent = formatoTiempo(audio.duration);
+                });
+
+                audio.addEventListener("timeupdate", function () {
+                    actual.textContent = formatoTiempo(audio.currentTime);
+                    if (audio.duration) {
+                        progreso.value = (audio.currentTime / audio.duration) * 100;
+                    }
+                });
+
+                progreso.addEventListener("input", function () {
+                    if (audio.duration) {
+                        audio.currentTime = (progreso.value / 100) * audio.duration;
+                    }
+                });
+
+                audio.addEventListener("ended", function () {
+                    tarjeta.classList.remove("sonando");
+                    boton.innerHTML = "▶️ Escuchar otra vez";
+                    progreso.value = 0;
+                    actual.textContent = "0:00";
+                    reanudarPrincipal();
+                });
+            });
+
+            // Al salir de esta página, la principal vuelve a sonar si estaba puesta
+            document.querySelectorAll(".enlace-salida").forEach(function (enlace) {
+                enlace.addEventListener("click", function () {
+                    reanudarPrincipal();
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
